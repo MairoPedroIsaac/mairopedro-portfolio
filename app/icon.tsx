@@ -1,8 +1,17 @@
 import { ImageResponse } from "next/og";
-import { loadFont } from "@/lib/ogFont";
 
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
+
+async function loadFont(family: string, weight: number, text: string) {
+  try {
+    const css = await (await fetch(`https://fonts.googleapis.com/css2?family=${family}:wght@${weight}&text=${encodeURIComponent(text)}`)).text();
+    const url = css.match(/src: url\((.+?)\)/)?.[1];
+    return url ? await (await fetch(url)).arrayBuffer() : null;
+  } catch {
+    return null;
+  }
+}
 
 // Browser tab icon: the MP box, letters in the logo font.
 export default async function Icon() {

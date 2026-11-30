@@ -23,7 +23,7 @@ export default function Logo({ showName = true }: { showName?: boolean }) {
     <span className="inline-flex items-center gap-3">
       <LogoMark />
       {showName && (
-        <span className="font-display text-[17px] font-extrabold uppercase tracking-[0.14em] text-white" style={{ WebkitTextStroke: "0.5px currentColor" }}>
+        <span className="font-display text-[15px] font-extrabold uppercase tracking-[0.2em] text-white">
           Mairo Pedro
         </span>
       )}
