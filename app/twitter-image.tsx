@@ -38,16 +38,8 @@ export default async function OgImage() {
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <svg width="72" height="72" viewBox="0 0 48 48">
-              <rect width="48" height="48" rx="11" fill="#FFFFFF" />
-              <path
-                d="M8.25 35V12L15 24.5L21.75 12V35M28.75 35V14.5H33.5A6 6 0 0 1 33.5 26.5H28.75"
-                fill="none"
-                stroke="#000000"
-                strokeWidth="4.2"
-              />
-            </svg>
-            <div style={{ display: "flex", fontFamily: "Jakarta", fontSize: 26, letterSpacing: 5, textTransform: "uppercase" }}>
+            <div style={{ width: 80, height: 80, display: "flex", alignItems: "center", justifyContent: "center", background: "#FFFFFF", color: "#000000", borderRadius: 16, fontFamily: "Jakarta", fontSize: 45, letterSpacing: -1, paddingBottom: 2, WebkitTextStroke: "2px #000000" }}>MP</div>
+            <div style={{ display: "flex", fontFamily: "Jakarta", fontSize: 26, letterSpacing: 4, textTransform: "uppercase", WebkitTextStroke: "0.8px #FFFFFF" }}>
               Mairo Pedro Isaac
             </div>
           </div>
