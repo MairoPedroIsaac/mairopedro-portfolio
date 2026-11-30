@@ -1,21 +1,18 @@
 import { ImageResponse } from "next/og";
+import { loadFont } from "@/lib/ogFont";
 
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
-export default function Icon() {
+// Browser tab icon: the MP box, letters in the logo font.
+export default async function Icon() {
+  const bold = await loadFont("Plus+Jakarta+Sans", 800, "MP");
   return new ImageResponse(
     (
-      <svg width="64" height="64" viewBox="0 0 48 48">
-        <rect width="48" height="48" rx="11" fill="#FFFFFF" />
-        <path
-          d="M8.25 35V12L15 24.5L21.75 12V35M28.75 35V14.5H33.5A6 6 0 0 1 33.5 26.5H28.75"
-          fill="none"
-          stroke="#000000"
-          strokeWidth="4.2"
-        />
-      </svg>
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#FFFFFF", borderRadius: 14, color: "#000000", fontFamily: "Jakarta", fontSize: 38, letterSpacing: -1, paddingBottom: 2, WebkitTextStroke: "1.6px #000000" }}>
+        MP
+      </div>
     ),
-    size
+    { ...size, fonts: bold ? [{ name: "Jakarta", data: bold, weight: 800, style: "normal" }] : [] }
   );
 }
