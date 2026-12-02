@@ -42,12 +42,39 @@
     text-decoration: none;
   }
 
-  a:hover {
-    color: #ffffff;
+  /* Hover colour only on devices with a real mouse, so a tap on a phone
+     never leaves a link stuck in its hover state. */
+  @media (hover: hover) {
+    a:hover {
+      color: #ffffff;
+    }
   }
 
   button {
     cursor: pointer;
+  }
+
+  /* Tap and focus: no grey/blue flash on phone taps, no box after a mouse
+     click, but a clear gold ring when someone moves through the page with
+     the Tab key. Kept in the base layer so rounded buttons keep their shape. */
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F5B800;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* On the white page the bright gold is too faint to see, so light mode
+     uses a deeper shade of the same gold. */
+  :root[data-theme="light"] :focus-visible {
+    outline-color: #B88A00;
   }
 }
 
@@ -166,7 +193,9 @@
   background-repeat: no-repeat;
   transition: background-size 0.4s ease;
 }
-.draw-link:hover { background-size: 100% 1px; }
+@media (hover: hover) {
+  .draw-link:hover { background-size: 100% 1px; }
+}
 
 /* Fine film grain over dark images */
 .grain::after {
