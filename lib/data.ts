@@ -34,11 +34,13 @@ export const projects = [
     ],
     featured: false,
     slug: "powerhand-design",
-    summary: "Website for a design agency, built for my client Augustine. Live on its own domain, with live chat and business email set up.",
+    summary: "Website for a design agency, built for my client Augustine. Delivered on its own domain, with live chat and business email set up.",
     video: "/videos/powerhand.mp4",
     poster: "/videos/powerhand-poster.jpg",
     link: "/projects/powerhand-design",
     externalLink: "https://www.powerhanddesigns.com/",
+    // The client's domain has expired. Set to false to show the Live site link again.
+    liveOffline: true,
   },
   {
     id: 3,
@@ -101,11 +103,11 @@ export const projects = [
   },
 ];
 
-// The order projects appear in. Client work first, then the products built to push further.
-export const projectOrder = ["powerhand-design", "nephrosasa-rwanda", "swiftbill", "hibare-stays", "influence-trading-house"];
+// The order projects appear in. NephroSasa leads.
+export const projectOrder = ["nephrosasa-rwanda", "powerhand-design", "swiftbill", "hibare-stays", "influence-trading-house"];
 
 // The two projects shown on the home page.
-export const homeProjects = ["powerhand-design", "swiftbill"];
+export const homeProjects = ["nephrosasa-rwanda", "swiftbill"];
 
 // SERVICES DATA
 export const services = [

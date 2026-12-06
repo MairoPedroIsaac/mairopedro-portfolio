@@ -37,7 +37,7 @@ export default function CaseStudyPage({ slug }: { slug: string }) {
             <Reveal className="md:col-span-4" delay={200}>
               <p className="text-lg text-neutral-400 leading-relaxed">{c.intro}</p>
               <div className="mt-6 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold">
-                {c.live && (
+                {c.live && !c.liveOffline && (
                   <a href={c.live} target="_blank" rel="noopener noreferrer" className="draw-link pb-0.5 inline-flex items-center gap-1">
                     Live site <ArrowUpRight className="h-4 w-4" />
                   </a>

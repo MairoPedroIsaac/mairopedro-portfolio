@@ -12,6 +12,8 @@ export type CaseStudy = {
   status: string;
   intro: string;
   live?: string;
+  // true hides the Live site link (for example when a domain has expired)
+  liveOffline?: boolean;
   github?: string;
   links?: { label: string; href: string }[];
   app?: {
@@ -42,10 +44,12 @@ export const caseStudies: CaseStudy[] = [
     kind: "Client website",
     year: "2025",
     role: "Design, build, domain and email setup",
-    status: "Live",
+    status: "Delivered",
     intro:
       "A business website for a branding agency. I built it from scratch in Django, set up their domain and business email, and handed it over on time.",
     live: "https://www.powerhanddesigns.com",
+    // The client's domain has expired. Set to false to show the Live site link again.
+    liveOffline: true,
     github: "https://github.com/MairoPedroIsaac/powerhanddesigns",
     video: "/videos/powerhand.mp4",
     poster: "/videos/powerhand-poster.jpg",
@@ -341,4 +345,4 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export const caseStudyOrder = ["powerhand-design", "nephrosasa-rwanda", "swiftbill", "hibare-stays", "influence-trading-house"];
+export const caseStudyOrder = ["nephrosasa-rwanda", "powerhand-design", "swiftbill", "hibare-stays", "influence-trading-house"];
