@@ -33,7 +33,7 @@ export default function WorkList({ slugs }: { slugs?: string[] }) {
               <a href={p.link} className="draw-link text-white pb-0.5">
                 Case study
               </a>
-              {p.externalLink && (
+              {p.externalLink && !p.liveOffline && (
                 <a
                   href={p.externalLink}
                   target="_blank"
