@@ -14,13 +14,20 @@ export default function WorkList({ slugs }: { slugs?: string[] }) {
   return (
     <div className="space-y-24 md:space-y-36">
       {list.map((p, i) => (
-        <article key={p.slug} className="grid md:grid-cols-12 gap-8 md:gap-12 items-end">
+        <article key={p.slug} className="grid md:grid-cols-12 gap-6 md:gap-12 items-end">
           <div className={`md:col-span-8 ${i % 2 ? "md:order-2" : ""}`}>
+            {/* On phones the number sits above the image, so each project starts with its number. */}
+            <div className="md:hidden flex items-baseline justify-between mb-5">
+              <span className="font-display text-5xl font-extrabold text-grey-1 leading-none tabular-nums">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="text-xs text-grey-2">{p.category}</span>
+            </div>
             <ProjectReel video={p.video} poster={p.poster} title={p.title} href={p.link} phoneVideo={p.phoneVideo} phonePoster={p.phonePoster} />
           </div>
 
           <Reveal className={`md:col-span-4 ${i % 2 ? "md:order-1" : ""}`}>
-            <div className="flex items-baseline justify-between border-b border-white/15 pb-4 mb-5">
+            <div className="hidden md:flex items-baseline justify-between border-b border-white/15 pb-4 mb-5">
               <span className="font-display text-5xl md:text-6xl font-extrabold text-grey-1 leading-none tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
