@@ -1,13 +1,25 @@
 import type { projects } from "@/lib/data";
 
+type Props = {
+  project: (typeof projects)[number];
+  className?: string;
+  // Leave out where the case study has its own button
+  caseStudy?: boolean;
+};
+
 // The Case study / Live site / Android app links for one project.
-export default function ProjectLinks({ project: p, className = "" }: { project: (typeof projects)[number]; className?: string }) {
+export default function ProjectLinks({ project: p, className = "", caseStudy = true }: Props) {
+  const live = p.externalLink && !p.liveOffline;
+  if (!caseStudy && !live && !p.appLink) return null;
+
   return (
     <div className={`flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold ${className}`}>
-      <a href={p.link} className="draw-link text-white pb-0.5">
-        Case study
-      </a>
-      {p.externalLink && !p.liveOffline && (
+      {caseStudy && (
+        <a href={p.link} className="draw-link text-white pb-0.5">
+          Case study
+        </a>
+      )}
+      {live && (
         <a
           href={p.externalLink}
           target="_blank"

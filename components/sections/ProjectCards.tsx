@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { CSSProperties, FocusEvent, Fragment } from "react";
 import ProjectLinks from "@/components/ProjectLinks";
 import { cardPictures, projectOrder, projects } from "@/lib/data";
@@ -61,15 +62,22 @@ export default function ProjectCards() {
                   <div className="card-text">
                     <CardNumber i={i} category={p.category} className="is-wide" />
                     <p className="card-summary">{p.summary}</p>
-                    <ProjectLinks project={p} className="mt-3 md:mt-5" />
-                    {next && (
-                      <a
-                        href={`#${id(next.slug)}`}
-                        className="mt-4 md:mt-6 inline-flex items-center gap-2 rounded-[6px] border border-white/35 px-4 py-2.5 text-sm font-semibold text-white hover:border-white transition-colors duration-300"
+                    <ProjectLinks project={p} caseStudy={false} className="mt-3 md:mt-5" />
+                    <div className="mt-4 md:mt-6 flex items-center gap-5">
+                      <Link
+                        href={p.link}
+                        aria-label={`${p.title} case study`}
+                        className="group flex-1 md:flex-none inline-flex items-center justify-between gap-6 rounded-[6px] bg-white px-5 md:px-7 py-3 md:py-4 font-semibold text-black hover:bg-grey-1 hover:text-black transition-colors duration-300"
                       >
-                        Next: {next.project.title} <span aria-hidden>↓</span>
-                      </a>
-                    )}
+                        Case study
+                        <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </Link>
+                      {next && (
+                        <span aria-hidden className="inline-flex items-center gap-1.5 text-sm text-grey-2">
+                          Scroll <span className="card-scroll">↓</span>
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
