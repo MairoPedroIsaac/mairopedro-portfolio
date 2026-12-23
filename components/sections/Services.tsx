@@ -3,11 +3,12 @@ import Reveal from "@/components/motion/Reveal";
 import { MobileAppScene, WebAppScene, WebsiteScene } from "@/components/sections/ServiceScenes";
 import { projects } from "@/lib/data";
 
-// Each service has its own moving picture, and links to a real project as proof.
+// Each service has its own moving picture with a line that explains it, and links to a real project as proof.
 const services = [
   {
     title: "Websites",
     Scene: WebsiteScene,
+    caption: "The bakery's website fits any screen, from a computer to a phone.",
     description: "A fast, clean website that shows people what you do and makes it easy for them to contact you.",
     includes: ["Business websites", "Landing pages", "SEO and speed"],
     example: "powerhand-design",
@@ -15,6 +16,7 @@ const services = [
   {
     title: "Web apps",
     Scene: WebAppScene,
+    caption: "Every order lands in one list, so the bakery knows what to bake next.",
     description:
       "Tools built around how your business works: dashboards, bookings, invoices, client portals and secure logins.",
     includes: ["Dashboards", "Payments", "Client portals"],
@@ -23,6 +25,7 @@ const services = [
   {
     title: "Mobile apps",
     Scene: MobileAppScene,
+    caption: "A customer orders on one phone. The bakery sees it on another.",
     description:
       "Apps for iPhone and Android. Your app and your website can share one account, the way SwiftBill does.",
     includes: ["iOS and Android", "Booking and ordering", "App store launch"],
@@ -52,6 +55,7 @@ export default function Services() {
                     {number}
                   </div>
                   <s.Scene />
+                  <p className="mt-4 text-sm text-grey-2 leading-relaxed">{s.caption}</p>
                 </div>
 
                 <Reveal className={`md:col-span-4 ${i % 2 ? "md:order-1" : ""}`}>
