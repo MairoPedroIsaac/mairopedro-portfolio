@@ -191,6 +191,22 @@ export default function CaseStudyPage({ slug }: { slug: string }) {
         </div>
       </section>
 
+      {/* What I learned, when there is something to say */}
+      {c.learned && (
+        <section className="px-6 md:px-12 lg:px-24 pt-24 md:pt-32">
+          <div className="container-page grid md:grid-cols-12 gap-10">
+            <div className="md:col-span-4">
+              <h2 className="text-3xl md:text-4xl font-extrabold tracking-[-0.03em]">What I learned</h2>
+            </div>
+            <Reveal className="md:col-span-8 space-y-4 text-lg text-neutral-400 leading-relaxed">
+              {c.learned.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+      )}
+
       {/* Result */}
       <section className="px-6 md:px-12 lg:px-24 py-24 md:py-32">
         <div className="container-page grid md:grid-cols-12 gap-10">
