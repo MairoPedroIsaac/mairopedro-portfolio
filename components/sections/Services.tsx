@@ -2,13 +2,13 @@ import Image from "next/image";
 import Reveal from "@/components/motion/Reveal";
 
 // Real photos, free for commercial use without credit.
-// From Pexels. Websites: Tranmautritam. Web apps: Jakub Zerdzicki. Mobile apps: Czapp Árpád.
+// From Pexels. Websites: I'm Zion. Web apps: Jakub Zerdzicki. Mobile apps: Czapp Árpád.
 // `focus` keeps the screen in the picture when it is cropped.
 const services = [
   {
-    photo: "/images/services/websites.webp",
-    alt: "A website open on a laptop, with its design on a large monitor behind it",
-    focus: "12% 50%",
+    photo: "/images/services/websites-purple.webp",
+    alt: "A laptop and a phone with matching colourful screens on a desk lit in purple",
+    focus: "50% 50%",
     title: "Websites",
     description:
       "Fast, polished business websites that make a strong first impression and turn visitors into enquiries and paying customers.",
@@ -19,9 +19,9 @@ const services = [
     ],
   },
   {
-    photo: "/images/services/web-apps.webp",
-    alt: "A colourful task board app on a tablet, with live charts and data on the screen behind it",
-    focus: "72% 50%",
+    photo: "/images/services/web-apps-code.webp",
+    alt: "Code for a web app on a large monitor, on a desk lit in blue and orange",
+    focus: "50% 50%",
     title: "Web Apps",
     description:
       "Custom tools built around how your business works: dashboards, booking, invoicing, client portals and secure logins.",
