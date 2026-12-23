@@ -315,7 +315,7 @@
   position: relative;
 }
 .card { position: sticky; top: var(--menu); height: var(--card-h); }
-/* Marks where a card sits in the page. The Next buttons jump to it. */
+/* Marks where a card sits in the page. Tabbing to a covered card scrolls back to it. */
 .card-mark { position: relative; height: 0; scroll-margin-top: var(--menu); }
 .card-mark > span { position: absolute; top: 0; left: 0; width: 1px; height: var(--card-h); visibility: hidden; }
 .card-face {
@@ -361,6 +361,11 @@
 .card .is-wide { display: none; }
 .card-text { padding-top: 0.8rem; }
 .card-summary { font-size: 0.875rem; line-height: 1.5; color: var(--color-neutral-400); }
+
+/* The small arrow that tells people to keep scrolling */
+@keyframes card-scroll { 50% { transform: translateY(4px); } }
+.card-scroll { display: inline-block; animation: card-scroll 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .card-scroll { animation: none; } }
 
 /* Computers: the name on top, then the text and the picture side by side, starting on the same line. */
 @media (min-width: 768px) and (min-aspect-ratio: 1/1) {
