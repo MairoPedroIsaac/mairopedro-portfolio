@@ -26,7 +26,9 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+      // Black letters on light browser tabs, white letters on dark ones.
+      { url: "/favicon-32.png", type: "image/png", sizes: "32x32", media: "(prefers-color-scheme: light)" },
+      { url: "/favicon-32-dark.png", type: "image/png", sizes: "32x32", media: "(prefers-color-scheme: dark)" },
       { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
     ],
     apple: { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },

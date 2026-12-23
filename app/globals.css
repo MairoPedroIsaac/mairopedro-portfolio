@@ -249,11 +249,6 @@
 :root[data-theme="light"] .shadow-lg { box-shadow: 0 1px 0 rgba(0,0,0,0.08); }
 :root[data-theme="light"] .grain::after { opacity: 0.04; }
 
-/* The logo has one file for dark backgrounds and one for light. Only one shows at a time. */
-.logo-on-light { display: none; }
-:root[data-theme="light"] .logo-on-dark { display: none; }
-:root[data-theme="light"] .logo-on-light { display: block; }
-
 /* Smooth colour change when switching themes */
 .theme-fade, .theme-fade * {
   transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease !important;
