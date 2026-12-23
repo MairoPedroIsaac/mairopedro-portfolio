@@ -19,7 +19,7 @@ const toolGroups = [
   { name: "Front end", tools: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "Responsive Design"] },
   { name: "Back end", tools: ["Django", "Python", "Node.js", "Express.js", "RESTful APIs"] },
   { name: "Data and AI", tools: ["PostgreSQL", "MongoDB", "Scikit-Learn"] },
-  { name: "Mobile and tools", tools: ["Flutter", "Git", "Docker", "AWS"] },
+  { name: "Mobile and tools", tools: ["React Native", "Git", "Docker", "AWS"] },
 ];
 
 export default function About() {
@@ -46,8 +46,8 @@ export default function About() {
                 like SwiftBill and Influence Trading House.
               </p>
               <p>
-                Powerhand Designs was built for a client. SwiftBill, NephroSasa and Influence Trading House I built
-                to push myself further. Every project is a step up, and I give each one my full attention.
+                Powerhand Designs was built for a client. Hibare Stays is a property platform I designed and built
+                from start to finish. SwiftBill, NephroSasa and Influence Trading House I built to push myself further. Every project is a step up, and I give each one my full attention.
               </p>
               <p>
                 If you message me, I&apos;ll be there. I reply quickly, I keep to the dates we agree on, and I

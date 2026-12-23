@@ -1,7 +1,7 @@
 import {
   SiReact, SiPython, SiJavascript, SiTypescript, SiTailwindcss,
   SiPostgresql, SiNodedotjs, SiMongodb, SiDocker, SiScikitlearn,
-  SiGit, SiFlutter, SiHtml5, SiCss, SiSupabase,
+  SiGit, SiHtml5, SiCss, SiSupabase,
   SiNextdotjs, SiExpress, SiPrisma, SiVercel, SiDjango
 } from 'react-icons/si';
 import { 
@@ -19,6 +19,7 @@ type IconConfig = {
 const techMap: Record<string, IconConfig> = {
   // Good Contrast (True Brand Colors)
   "React": { icon: SiReact, color: "#61DAFB" },
+  "React Native": { icon: SiReact, color: "#61DAFB" },
   "Python": { icon: SiPython, color: "#3776AB" },
   "JavaScript": { icon: SiJavascript, color: "#F7DF1E" },
   "TypeScript": { icon: SiTypescript, color: "#3178C6" },
@@ -30,7 +31,6 @@ const techMap: Record<string, IconConfig> = {
   "Docker": { icon: SiDocker, color: "#2496ED" },
   "Scikit-Learn": { icon: SiScikitlearn, color: "#F7931E" },
   "Git": { icon: SiGit, color: "#F05032" },
-  "Flutter": { icon: SiFlutter, color: "#02569B" },
   "HTML": { icon: SiHtml5, color: "#E34F26" },
   "CSS": { icon: SiCss, color: "#1572B6" },
   "Supabase": { icon: SiSupabase, color: "#3ECF8E" },

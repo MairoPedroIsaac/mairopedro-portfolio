@@ -12,6 +12,8 @@ import { projectOrder, homeProjects } from "@/lib/data";
 const total = projectOrder.length;
 const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 const totalWord = words[total] ?? String(total);
+const shown = words[homeProjects.length] ?? String(homeProjects.length);
+const shownWord = shown[0].toUpperCase() + shown.slice(1);
 
 export default function Home() {
   return (
@@ -30,7 +32,8 @@ export default function Home() {
             />
             <Reveal className="md:col-span-5">
               <p className="text-neutral-400 leading-relaxed">
-                Two of the {totalWord} I&apos;ve built. A kidney health app for patients and doctors, and an invoicing app for freelancers.
+                {shownWord} of the {totalWord} I&apos;ve built. A property platform for furnished stays and rentals, an invoicing app for
+                freelancers, and a kidney health app for patients and doctors.
               </p>
               <Link href="/projects" className="draw-link inline-block mt-4 text-sm font-semibold text-white pb-0.5">
                 See all {total} projects →

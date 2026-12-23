@@ -178,7 +178,8 @@
 
 /* Motion */
 .line-in {
-  transform: translateY(105%);
+  /* The extra 0.35em clears the space LineReveal leaves for the tails of g, y and p. */
+  transform: translateY(calc(100% + 0.35em));
   transition: transform 0.9s cubic-bezier(0.2, 0.75, 0.15, 1);
 }
 .line-in.is-in { transform: none; }
