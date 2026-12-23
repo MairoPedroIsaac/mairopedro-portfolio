@@ -22,8 +22,8 @@ export default function ServicesPage() {
           />
           <Reveal className="md:col-span-5" delay={200}>
             <p className="text-neutral-400 leading-relaxed">
-              Websites, web apps and mobile apps for small and growing businesses. I handle all of it, from the first
-              design to the day it goes live.
+              People look you up before they call you. I build what they find: websites, web apps and mobile apps, from the
+              first design to the day it goes live.
             </p>
           </Reveal>
         </div>

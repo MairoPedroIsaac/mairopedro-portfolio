@@ -1,17 +1,15 @@
-import Image from "next/image";
+import styles from "./Services.module.css";
 import Reveal from "@/components/motion/Reveal";
+import { MobileAppsArt, WebAppsArt, WebsitesArt } from "./ServiceArt";
 
-// Real photos, free for commercial use without credit.
-// From Pexels. Websites: I'm Zion. Web apps: Jakub Zerdzicki. Mobile apps: Czapp Árpád.
-// `focus` keeps the screen in the picture when it is cropped.
 const services = [
   {
-    photo: "/images/services/websites-purple.webp",
-    alt: "A laptop and a phone with matching colourful screens on a desk lit in purple",
-    focus: "50% 50%",
+    Art: WebsitesArt,
     title: "Websites",
+    accent: styles.pink,
+    hook: "Your shop never closes.",
     description:
-      "Fast, polished business websites that make a strong first impression and turn visitors into enquiries and paying customers.",
+      "It's midnight and someone is looking for exactly what you do. You're asleep. Your website isn't.",
     deliverables: [
       "Business websites",
       "Landing pages",
@@ -19,12 +17,12 @@ const services = [
     ],
   },
   {
-    photo: "/images/services/web-apps-code.webp",
-    alt: "Code for a web app on a large monitor, on a desk lit in blue and orange",
-    focus: "50% 50%",
+    Art: WebAppsArt,
     title: "Web Apps",
+    accent: styles.amber,
+    hook: "Put the paperwork down.",
     description:
-      "Custom tools built around how your business works: dashboards, booking, invoicing, client portals and secure logins.",
+      "Who booked, who paid, who still owes you. Your app keeps track of it all, so you can do the work you love.",
     deliverables: [
       "Dashboards",
       "Payments",
@@ -32,12 +30,12 @@ const services = [
     ],
   },
   {
-    photo: "/images/services/mobile-apps.webp",
-    alt: "A hand holding a phone with a bright screen full of apps",
-    focus: "56% 50%",
+    Art: MobileAppsArt,
     title: "Mobile Apps",
+    accent: styles.teal,
+    hook: "One tap and they're back.",
     description:
-      "Smooth, reliable apps for iPhone and Android that keep your customers close and coming back.",
+      "Your app sits right next to the ones your customers open every day. They book, they order, they come back.",
     deliverables: [
       "iOS & Android",
       "Booking & ordering",
@@ -55,29 +53,27 @@ export default function Services() {
         <div className="grid md:grid-cols-3 gap-6">
           {services.map((service, index) => (
             <Reveal key={service.title} delay={index * 120} className="h-full">
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-panel">
+              <article className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-panel ${service.accent} ${styles.card}`}>
                 <div className="relative aspect-[4/3] md:aspect-square overflow-hidden">
-                  <Image
-                    src={service.photo}
-                    alt={service.alt}
-                    fill
-                    preload={index === 0}
-                    quality={90}
-                    // The photo is wider than the card shows, so ask for the full width to keep it sharp.
-                    sizes="(min-width: 1280px) 560px, (min-width: 768px) 50vw, 115vw"
-                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
-                    style={{ objectPosition: service.focus }}
-                  />
+                  <div className="h-full w-full transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]">
+                    <service.Art />
+                  </div>
                 </div>
                 <div className="flex flex-1 flex-col p-6 lg:p-8">
                   <div className="flex items-baseline justify-between gap-4">
                     <h2 className="text-2xl font-bold text-white">{service.title}</h2>
                     <span className="text-sm font-semibold text-grey-2 tabular-nums">0{index + 1}</span>
                   </div>
-                  <p className="mt-3 flex-1 text-neutral-400 leading-relaxed">{service.description}</p>
-                  <ul className="mt-6 border-t border-white/10 pt-5 space-y-2 text-sm text-grey-1">
+                  <p className={`${styles.hook} mt-4 text-xl font-bold leading-snug`}>{service.hook}</p>
+                  <p className="mt-2 flex-1 text-neutral-300 leading-relaxed">{service.description}</p>
+                  <ul className={`${styles.list} mt-6 border-t pt-5 space-y-2 text-sm text-grey-1`}>
                     {service.deliverables.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={item} className="flex items-center gap-2.5">
+                        <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0" aria-hidden="true">
+                          <path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        {item}
+                      </li>
                     ))}
                   </ul>
                 </div>
