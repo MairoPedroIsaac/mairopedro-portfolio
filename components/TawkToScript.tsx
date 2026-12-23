@@ -104,9 +104,9 @@ export default function TawkToScript() {
       onClick={open}
       aria-label={unread ? 'Open chat, new message' : 'Open chat'}
       aria-busy={status === 'loading'}
-      className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center !rounded-full bg-[#5E5E5E] text-[#fff] shadow-[0_10px_30px_-8px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:scale-105"
+      className="fixed bottom-3 right-3 md:bottom-5 md:right-5 z-40 flex h-11 w-11 md:h-14 md:w-14 items-center justify-center !rounded-full bg-[#5E5E5E] text-[#fff] shadow-[0_10px_30px_-8px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:scale-105"
     >
-      <MessageCircle className={`h-6 w-6 ${status === 'loading' ? 'animate-pulse' : ''}`} aria-hidden />
+      <MessageCircle className={`h-5 w-5 md:h-6 md:w-6 ${status === 'loading' ? 'animate-pulse' : ''}`} aria-hidden />
       {unread && <span className="absolute right-0.5 top-0.5 h-3.5 w-3.5 rounded-full bg-[#d92020]" aria-hidden />}
     </button>
   );
