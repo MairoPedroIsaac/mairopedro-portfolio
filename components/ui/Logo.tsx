@@ -1,19 +1,15 @@
-/**
- * MP logo: a rounded box with "MP" set in the hero headline font
- * (Plus Jakarta Sans, extra bold, tight tracking). Theme colours,
- * so it flips with light and dark mode.
- */
-export function LogoMark({ size = 40, inverted = false, className = "" }: { size?: number; inverted?: boolean; className?: string }) {
-  const bg = inverted ? "var(--color-black, #000)" : "var(--color-white, #fff)";
-  const fg = inverted ? "var(--color-white, #fff)" : "var(--color-black, #000)";
+/* eslint-disable @next/next/no-img-element */
+
+// The final MP logo. The files in public/ are used exactly as designed: white letters on
+// dark, black letters on light. globals.css shows the one that fits the current theme.
+const RATIO = 136 / 131.98;
+
+export function LogoMark({ height = 44, className = "" }: { height?: number; className?: string }) {
+  const size = { width: Math.round(height * RATIO * 100) / 100, height };
   return (
-    <span
-      role="img"
-      aria-label="MP logo"
-      className={`inline-flex shrink-0 items-center justify-center font-display font-extrabold leading-none tracking-[-0.02em] ${className}`}
-      style={{ width: size, height: size, borderRadius: size * 0.23, background: bg, color: fg, fontSize: size * 0.56, paddingBottom: size * 0.03, WebkitTextStroke: `${size * 0.028}px currentColor` }}
-    >
-      MP
+    <span role="img" aria-label="MP logo" className={`inline-flex shrink-0 ${className}`} style={size}>
+      <img src="/mp-logo-dark-mode.svg" alt="" className="logo-on-dark h-full w-full" />
+      <img src="/mp-logo-light-mode.svg" alt="" className="logo-on-light h-full w-full" />
     </span>
   );
 }
