@@ -1,12 +1,11 @@
 "use client";
 
 import DownloadCVButton from "@/components/ui/DownloadCVButton";
-import { skills, projectOrder } from "@/lib/data";
+import { projectOrder } from "@/lib/data";
 import TechBadge from "@/components/ui/TechBadge";
 import LineReveal from "@/components/motion/LineReveal";
 import Reveal from "@/components/motion/Reveal";
 import CountUp from "@/components/motion/CountUp";
-import LightUpOnView from "@/components/motion/LightUpOnView";
 
 const facts = [
   { value: 4, suffix: "+", label: "Years of experience" },
@@ -15,9 +14,15 @@ const facts = [
   { value: 100, suffix: "%", label: "Delivered on time" },
 ];
 
-export default function About() {
-  const updatedSkills = [...skills, "Node.js", "Express.js", "MongoDB", "Docker", "AWS", "Scikit-Learn"];
+// Grouped by what each one is for, so the list can be read at a glance.
+const toolGroups = [
+  { name: "Front end", tools: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "Responsive Design"] },
+  { name: "Back end", tools: ["Django", "Python", "Node.js", "Express.js", "RESTful APIs"] },
+  { name: "Data", tools: ["PostgreSQL", "MongoDB", "Scikit-Learn"] },
+  { name: "Mobile and tools", tools: ["Flutter", "Git", "Docker", "AWS"] },
+];
 
+export default function About() {
   return (
     <section id="about" className="section-padding bg-white">
       <div className="container-page space-y-20">
@@ -53,14 +58,27 @@ export default function About() {
           </div>
 
           {/* Tools */}
-          <Reveal className="md:col-span-5 space-y-6" delay={150}>
-            <h3 className="text-2xl font-bold text-black">What I work with</h3>
-            <LightUpOnView className="flex flex-wrap gap-2.5">
-              {updatedSkills.map((skill, index) => (
-                <TechBadge key={index} tech={skill} mode="hover" className="!bg-white !border-neutral-200 !text-neutral-700 !px-4 !py-2" />
+          <div className="md:col-span-5">
+            <h3 className="text-2xl md:text-3xl font-bold text-black">What I work with</h3>
+            <div className="mt-6">
+              {toolGroups.map((group, i) => (
+                <Reveal key={group.name} delay={i * 120} className="border-t border-neutral-200 py-5">
+                  <h4 className="text-sm font-medium text-neutral-500 tracking-normal">{group.name}</h4>
+                  <ul className="mt-4 grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-4">
+                    {group.tools.map((tool) => (
+                      <li key={tool}>
+                        <TechBadge
+                          tech={tool}
+                          mode="always"
+                          className="!p-0 !bg-transparent !border-none !gap-2.5 !text-[0.95rem] lg:!text-sm !text-black !leading-tight [&_svg]:!w-5 [&_svg]:!h-5 [&_svg]:flex-shrink-0"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
               ))}
-            </LightUpOnView>
-          </Reveal>
+            </div>
+          </div>
         </div>
 
         {/* Plain facts */}
