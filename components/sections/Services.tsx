@@ -1,8 +1,14 @@
-import { Globe, LayoutDashboard, Smartphone } from "lucide-react";
+import Image from "next/image";
+import Reveal from "@/components/motion/Reveal";
 
+// Real photos, free for commercial use without credit.
+// Websites: Ali Mkumbwa, Unsplash. Web apps: Jud Mackrill, Unsplash. Mobile apps: Roberto Hund, Pexels.
+// `focus` keeps the faces in the picture when it is cropped.
 const services = [
   {
-    icon: Globe,
+    photo: "/images/services/websites.webp",
+    alt: "A shop owner smiling behind the counter of her full, colourful shop",
+    focus: "45% 50%",
     title: "Websites",
     description:
       "Fast, polished business websites that make a strong first impression and turn visitors into enquiries and paying customers.",
@@ -13,7 +19,9 @@ const services = [
     ],
   },
   {
-    icon: LayoutDashboard,
+    photo: "/images/services/web-apps.webp",
+    alt: "Four people laughing together around a laptop",
+    focus: "45% 50%",
     title: "Web Apps",
     description:
       "Custom tools built around how your business works: dashboards, booking, invoicing, client portals and secure logins.",
@@ -24,7 +32,9 @@ const services = [
     ],
   },
   {
-    icon: Smartphone,
+    photo: "/images/services/mobile-apps.webp",
+    alt: "A woman laughing outside with her phone in her hand",
+    focus: "36% 50%",
     title: "Mobile Apps",
     description:
       "Smooth, reliable apps for iPhone and Android that keep your customers close and coming back.",
@@ -43,38 +53,44 @@ export default function Services() {
 
         {/* Cards */}
         <div className="grid md:grid-cols-3 gap-6">
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            return (
-              <div
-                key={service.title}
-                className="group relative p-8 md:p-10 bg-panel rounded-2xl border border-white/10 hover:border-white/40 hover:-translate-y-1 transition-all duration-300 flex flex-col"
-              >
-                <span className="absolute top-8 right-8 text-sm font-semibold text-neutral-600">0{index + 1}</span>
-                <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-white transition-colors duration-300">
-                  <Icon className="w-6 h-6 text-white group-hover:text-black transition-colors duration-300" />
+          {services.map((service, index) => (
+            <Reveal key={service.title} delay={index * 120} className="h-full">
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-panel">
+                <div className="relative aspect-[4/3] md:aspect-square overflow-hidden">
+                  <Image
+                    src={service.photo}
+                    alt={service.alt}
+                    fill
+                    preload={index === 0}
+                    sizes="(min-width: 1280px) 350px, (min-width: 768px) 33vw, 100vw"
+                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
+                    style={{ objectPosition: service.focus }}
+                  />
                 </div>
-                <h3 className="mt-8 text-2xl font-bold text-white">{service.title}</h3>
-                <p className="mt-3 flex-1 text-neutral-400 leading-relaxed">{service.description}</p>
-                <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-2">
-                  {service.deliverables.map((item) => (
-                    <span key={item} className="px-3 py-1 rounded-full border border-white/10 text-xs text-grey-1">
-                      {item}
-                    </span>
-                  ))}
+                <div className="flex flex-1 flex-col p-6 lg:p-8">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h2 className="text-2xl font-bold text-white">{service.title}</h2>
+                    <span className="text-sm font-semibold text-grey-2 tabular-nums">0{index + 1}</span>
+                  </div>
+                  <p className="mt-3 flex-1 text-neutral-400 leading-relaxed">{service.description}</p>
+                  <ul className="mt-6 border-t border-white/10 pt-5 space-y-2 text-sm text-grey-1">
+                    {service.deliverables.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
-            );
-          })}
+              </article>
+            </Reveal>
+          ))}
         </div>
 
         {/* CTA */}
-        <div className="mt-16 p-10 md:p-14 bg-panel rounded-2xl border border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <div className="mt-6 p-6 lg:p-8 lg:py-10 bg-panel rounded-2xl border border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           <div className="space-y-3">
-            <h3 className="text-3xl md:text-4xl font-bold text-white">
+            <h2 className="text-3xl md:text-4xl font-bold text-white">
               From idea to launch. <span className="text-grey-2">Let&apos;s talk.</span>
-            </h3>
-            <p className="text-neutral-400 max-w-lg">
+            </h2>
+            <p className="text-neutral-400 max-w-xl">
               Free first call, a clear plan and regular updates until your project is live.
             </p>
           </div>
