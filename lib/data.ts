@@ -66,20 +66,20 @@ export const projects = [
   {
     id: 4,
     title: "Influence Trading House",
-    description: "Trading signals platform with account management, subscription services, and financial education. Built for serious traders.",
-    techStack: ["Next.js", "Node.js", "Express.js", "PostgreSQL"],
-    status: "In Development",
-    category: "Fintech Platform",
+    description: "An automatic trade journal for MetaTrader 5. Connect MT5 once, every trade saves itself, and ITH shows which strategy really makes money.",
+    techStack: ["React 19", "TypeScript", "Tailwind CSS v4", "Django 5.2", "PostgreSQL 16", "Docker", "MQL5", "GitHub Actions"],
+    status: "In progress, AWS deployment next",
+    category: "Trade Journal",
     images: [
-      "/images/projects/influence-trading-desktop-hero.png",
+      "/images/projects/influence-home-laptop.webp",
     ],
     featured: false,
     slug: "influence-trading-house",
-    summary: "A trading signals platform with accounts, subscriptions and lessons for traders. Still in progress.",
+    summary: "An automatic trade journal for MetaTrader 5. Connect it once, every trade saves itself, and you see which strategy really makes money. In progress, AWS deployment next.",
     video: "/videos/influence.mp4",
     poster: "/videos/influence-poster.jpg",
     link: "/projects/influence-trading-house",
-    externalLink: "https://influence-trading-house.vercel.app",
+    codeLink: "https://github.com/MairoPedroIsaac/influence-trading-house",
   },
   {
     id: 5,
@@ -131,8 +131,8 @@ export const cardPictures: Record<
     phone: { src: "/images/work/hibare-phone.webp", width: 780, height: 1040 },
   },
   "influence-trading-house": {
-    wide: { src: "/images/work/influence.webp", width: 1357, height: 590 },
-    phone: { src: "/images/work/influence-phone.webp", width: 499, height: 894 },
+    wide: { src: "/images/projects/influence-home-laptop.webp", width: 1366, height: 768 },
+    phone: { src: "/images/projects/influence-home-phone.webp", width: 390, height: 844 },
   },
 };
 type CardPicture = { src: string; width: number; height: number };
