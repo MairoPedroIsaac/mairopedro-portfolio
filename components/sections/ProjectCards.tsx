@@ -37,7 +37,7 @@ export default function ProjectCards() {
 
   return (
     <div className="cards" style={{ timelineScope: scope } as CSSProperties}>
-      {cards.map(({ project: p, wide, phone, size }, i) => {
+      {cards.map(({ project: p, wide, phone }, i) => {
         const next = cards[i + 1];
         return (
           <Fragment key={p.slug}>
@@ -46,13 +46,7 @@ export default function ProjectCards() {
             </div>
             <article
               className={`card ${i % 2 ? "card-lift" : ""} ${next ? "card-has-next" : ""}`}
-              style={
-                {
-                  ...(next && { "--next": `--card-${i + 1}` }),
-                  "--fit-phone": size[0],
-                  "--fit-wide": size[1],
-                } as CSSProperties
-              }
+              style={(next && { "--next": `--card-${i + 1}` }) as CSSProperties}
               onFocus={(e) => showCard(e, p.slug)}
             >
               <div className="card-face">
@@ -61,7 +55,7 @@ export default function ProjectCards() {
                   <CardNumber i={i} category={p.category} className="is-phone" />
                   <h2 className="card-name">{p.title}</h2>
                   <div className="card-picture">
-                    <Image {...phone} alt={`${p.title} on a phone`} sizes="74vw" className="is-phone" />
+                    <Image {...phone} alt={`${p.title} on a phone`} sizes="90vw" className="is-phone" />
                     <Image {...wide} alt={`${p.title} on a computer`} sizes="(min-width: 1280px) 720px, 60vw" className="is-wide" />
                   </div>
                   <div className="card-text">
