@@ -2,13 +2,13 @@ import Image from "next/image";
 import Reveal from "@/components/motion/Reveal";
 
 // Real photos, free for commercial use without credit.
-// Websites: Ali Mkumbwa, Unsplash. Web apps: Jud Mackrill, Unsplash. Mobile apps: Roberto Hund, Pexels.
-// `focus` keeps the faces in the picture when it is cropped.
+// From Pexels. Websites: Tranmautritam. Web apps: Jakub Zerdzicki. Mobile apps: Czapp Árpád.
+// `focus` keeps the screen in the picture when it is cropped.
 const services = [
   {
     photo: "/images/services/websites.webp",
-    alt: "A shop owner smiling behind the counter of her full, colourful shop",
-    focus: "45% 50%",
+    alt: "A website open on a laptop, with its design on a large monitor behind it",
+    focus: "12% 50%",
     title: "Websites",
     description:
       "Fast, polished business websites that make a strong first impression and turn visitors into enquiries and paying customers.",
@@ -20,8 +20,8 @@ const services = [
   },
   {
     photo: "/images/services/web-apps.webp",
-    alt: "Four people laughing together around a laptop",
-    focus: "45% 50%",
+    alt: "A colourful task board app on a tablet, with live charts and data on the screen behind it",
+    focus: "72% 50%",
     title: "Web Apps",
     description:
       "Custom tools built around how your business works: dashboards, booking, invoicing, client portals and secure logins.",
@@ -33,8 +33,8 @@ const services = [
   },
   {
     photo: "/images/services/mobile-apps.webp",
-    alt: "A woman laughing outside with her phone in her hand",
-    focus: "36% 50%",
+    alt: "A hand holding a phone with a bright screen full of apps",
+    focus: "56% 50%",
     title: "Mobile Apps",
     description:
       "Smooth, reliable apps for iPhone and Android that keep your customers close and coming back.",
@@ -62,7 +62,9 @@ export default function Services() {
                     alt={service.alt}
                     fill
                     preload={index === 0}
-                    sizes="(min-width: 1280px) 350px, (min-width: 768px) 33vw, 100vw"
+                    quality={90}
+                    // The photo is wider than the card shows, so ask for the full width to keep it sharp.
+                    sizes="(min-width: 1280px) 560px, (min-width: 768px) 50vw, 115vw"
                     className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
                     style={{ objectPosition: service.focus }}
                   />
