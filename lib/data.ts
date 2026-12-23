@@ -103,11 +103,11 @@ export const projects = [
   },
 ];
 
-// The order projects appear in. NephroSasa leads.
+// The order on the Projects page. NephroSasa leads.
 export const projectOrder = ["nephrosasa-rwanda", "swiftbill", "hibare-stays", "powerhand-design", "influence-trading-house"];
 
-// The two projects shown on the home page.
-export const homeProjects = ["nephrosasa-rwanda", "swiftbill"];
+// The projects shown on the home page, in this order.
+export const homeProjects = ["hibare-stays", "swiftbill"];
 
 // The pictures on the Projects page cards. The order comes from projectOrder.
 export const cardPictures: Record<
