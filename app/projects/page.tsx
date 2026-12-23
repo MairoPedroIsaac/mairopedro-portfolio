@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import LineReveal from "@/components/motion/LineReveal";
 import ProjectCards from "@/components/sections/ProjectCards";
 import Reveal from "@/components/motion/Reveal";
 import { projectOrder } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Projects | Mairo Pedro Isaac",
+  description: "Websites, web apps and mobile apps by Mairo Pedro Isaac, including NephroSasa, SwiftBill, Hibare Stays, Powerhand Designs and Influence Trading House.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (
