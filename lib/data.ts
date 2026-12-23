@@ -156,7 +156,6 @@ export const services = [
   },
 ];
 
-// SKILLS DATA
 // CONTACT DATA
 // Never DISPLAY the phone number, city or country. The WhatsApp number is only used inside the chat link.
 export const contact = {
