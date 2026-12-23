@@ -231,7 +231,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "influence-trading-house",
     title: "Influence Trading House",
     kind: "Web app I'm building",
-    year: "2025",
+    year: "2026",
     role: "Product, design and full build",
     status: "In progress, AWS deployment next",
     intro:
