@@ -106,14 +106,33 @@ export const projects = [
 // The order projects appear in. NephroSasa leads.
 export const projectOrder = ["nephrosasa-rwanda", "powerhand-design", "swiftbill", "hibare-stays", "influence-trading-house"];
 
-// The projects the laptop shows on the home page, in order.
-// `screen` is the picture on the laptop (1440 x 900). `name` is how the big name breaks into lines on a phone,
-// and `size` is its size on a phone and on a computer, as a share of the screen width.
-export const laptopProjects = [
-  { slug: "swiftbill", screen: "/laptop/swiftbill.webp", name: ["SwiftBill"], size: [23, 20] },
-  { slug: "nephrosasa-rwanda", screen: "/laptop/nephrosasa.webp", name: ["NephroSasa"], size: [16.4, 15.2] },
-  { slug: "powerhand-design", screen: "/laptop/powerhand.webp", name: ["Powerhand", "Designs"], size: [16.6, 9.4] },
-  { slug: "influence-trading-house", screen: "/laptop/influence.webp", name: ["Influence", "Trading House"], size: [14, 7.6] },
+// The cards on the home page, in order.
+// `size` is how big the name is on a phone and on a computer, as a share of the screen width.
+export const homeCards = [
+  {
+    slug: "swiftbill",
+    wide: { src: "/images/projects/swiftbill-web-landing.webp", width: 2160, height: 1350 },
+    phone: { src: "/images/projects/swiftbill-phone-landing.webp", width: 780, height: 1688 },
+    size: [21, 17],
+  },
+  {
+    slug: "nephrosasa-rwanda",
+    wide: { src: "/images/work/nephrosasa.webp", width: 1440, height: 900 },
+    phone: { src: "/projects/nephrosasa/nephrosasa-phone-patient-dashboard.webp", width: 780, height: 1688 },
+    size: [16, 14],
+  },
+  {
+    slug: "powerhand-design",
+    wide: { src: "/images/work/powerhand.webp", width: 1351, height: 591 },
+    phone: { src: "/images/work/powerhand-phone.webp", width: 499, height: 792 },
+    size: [9.8, 8.6],
+  },
+  {
+    slug: "influence-trading-house",
+    wide: { src: "/images/work/influence.webp", width: 1357, height: 590 },
+    phone: { src: "/images/work/influence-phone.webp", width: 499, height: 894 },
+    size: [7.9, 7],
+  },
 ];
 
 // SERVICES DATA

@@ -26,7 +26,7 @@
     overflow-x: hidden;
   }
 
-  /* clip, not hidden: hidden would stop the laptop section from sticking while you scroll */
+  /* clip, not hidden: hidden would stop the project cards from sticking while you scroll */
   body {
     overflow-x: clip;
   }
@@ -305,73 +305,122 @@
 .portrait-in { animation: portrait-in 1.4s cubic-bezier(0.2, 0.75, 0.15, 1) both; }
 @media (prefers-reduced-motion: reduce) { .portrait-in { animation: none; } }
 
-/* Home page laptop. One tall section with a screen-high stage that stays put
-   while you scroll. Back to front: big name, laptop, text. */
-.laptop-track { height: calc(var(--laptop-screens) * 100svh); }
-.laptop-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.laptop-canvas { position: absolute; inset: 0; z-index: 10; touch-action: pan-y; cursor: grab; }
-.laptop-canvas:active { cursor: grabbing; }
-.laptop-canvas canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s ease; }
-.laptop-canvas.is-ready canvas { opacity: 1; }
-.laptop-name {
-  position: absolute;
-  z-index: 5;
-  left: 0;
-  right: 0;
-  /* Sits on the top edge of the laptop, a little behind it */
-  --laptop-y: calc(41svh + clamp(0px, (740px - 100svh) * 0.35, 40px));
-  --laptop-w: min(84vw, 41svh);
-  bottom: calc(100svh - var(--laptop-y) + 0.425 * var(--laptop-w) - 0.24em);
-  text-align: center;
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  color: var(--color-grey-3);
+/* Home page project cards. Each one sticks under the menu while the next slides
+   over it. The browser does all of this by itself, so it moves with your finger.
+   The card leaves a gap at the bottom of the screen where the next one shows. */
+.cards {
+  --menu: 80px;
+  --peek: 68px;
+  --card-h: min(calc(100svh - var(--menu) - var(--peek)), 44rem);
+  position: relative;
+}
+.card { position: sticky; top: var(--menu); height: var(--card-h); }
+/* Marks where a card sits in the page. The Next buttons jump to it. */
+.card-mark { position: relative; height: 0; scroll-margin-top: var(--menu); }
+.card-mark > span { position: absolute; top: 0; left: 0; width: 1px; height: var(--card-h); visibility: hidden; }
+.card-face {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 28px 28px 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-white) 18%, transparent);
+  background: var(--color-panel);
+  transform-origin: 50% 0;
+}
+.card-lift .card-face { background: color-mix(in srgb, var(--color-panel) 93%, var(--color-white)); }
+.card-inside {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.1rem 1.5rem 1.25rem;
+}
+.card-name {
   font-size: calc(var(--fit-phone) * 1vw);
-  will-change: transform, opacity;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--color-white);
 }
-.laptop-name span { display: block; }
-.laptop-copy {
-  position: absolute;
-  z-index: 20;
-  left: 1.5rem;
-  right: 1.5rem;
-  bottom: 5.5rem;
-  pointer-events: none;
-  will-change: transform, opacity;
+.card-picture {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 74vw;
+  max-width: 24rem;
+  margin: -0.35rem auto 0;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-white) 12%, transparent);
 }
-.laptop-summary { font-size: 0.95rem; line-height: 1.625; }
-/* Short phones: smaller text so it stays clear of the laptop */
-@media (max-height: 740px) and (max-aspect-ratio: 1/1) {
-  .laptop-copy { bottom: 5rem; }
-  .laptop-summary { font-size: 0.875rem; line-height: 1.5; margin-top: 0.4rem !important; }
-}
-.laptop-copy.is-on a { pointer-events: auto; }
-.laptop-flat-image { display: none; }
+.card-picture img { display: block; width: 100%; height: auto; }
+.card-picture .is-wide { display: none; }
+.card-text { padding-top: 1rem; }
+.card-summary { margin-top: 0.4rem; font-size: 0.875rem; line-height: 1.5; color: var(--color-neutral-400); }
+
 @media (min-width: 768px) and (min-aspect-ratio: 1/1) {
-  .laptop-name {
-    --laptop-y: 60svh;
-    --laptop-w: min(47vw, 70svh);
-    font-size: min(calc(var(--fit-wide) * 1vw), calc(41svh - 124px));
+  .card-inside {
+    display: block;
+    position: relative;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 1.75rem 3rem;
+    --name: min(calc(var(--fit-wide) * 1vw), calc(var(--fit-wide) * 0.8rem), calc(var(--card-h) * 0.32));
   }
-  .laptop-name span { display: inline; }
-  .laptop-copy { left: max(3rem, calc((100vw - 68rem) / 2)); right: auto; width: min(22rem, 27vw); bottom: 13svh; }
-  .laptop-summary { font-size: 1rem; }
+  .card-name { font-size: var(--name); text-align: left; }
+  .card-picture {
+    position: absolute;
+    top: calc(1.75rem + var(--name) * 0.68);
+    right: 3rem;
+    width: 54%;
+    max-width: none;
+    margin: 0;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-white) 12%, transparent), 0 30px 60px -20px rgb(0 0 0 / 0.55);
+  }
+  .card-picture .is-phone { display: none; }
+  .card-picture .is-wide { display: block; }
+  .card-text { position: absolute; left: 3rem; bottom: 2rem; width: calc(35% - 3.5rem); padding: 0; }
+  .card-summary { font-size: 1rem; line-height: 1.55; }
+}
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  .card-inside { padding-left: 6rem; padding-right: 6rem; }
+  .card-picture { right: 6rem; width: min(56%, 45rem); }
+  .card-text { left: 6rem; width: calc(34% - 6.25rem); }
 }
 
-/* The plain version, for people who prefer less motion or a device without 3D. */
-.laptop-flat .laptop-track, .laptop-flat .laptop-stage { height: auto; }
-.laptop-flat .laptop-stage { position: static; max-width: 68rem; margin: 0 auto; padding: 6rem 1.5rem; }
-.laptop-flat .laptop-canvas { display: none; }
-.laptop-flat .laptop-name, .laptop-flat .laptop-copy {
-  position: static;
-  width: auto;
-  opacity: 1 !important;
-  transform: none !important;
-  text-align: left;
+/* Short laptop screens */
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) and (max-height: 720px) {
+  .card-inside { padding-top: 1.25rem; }
+  .card-picture { top: calc(1.25rem + var(--name) * 0.68); }
+  .card-text { bottom: 1.25rem; }
+  .card-summary { font-size: 0.9rem; line-height: 1.5; }
 }
-.laptop-flat .laptop-copy a { pointer-events: auto; }
-.laptop-flat .laptop-name { font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1; color: var(--color-white); }
-.laptop-flat .laptop-name span { display: inline; }
-.laptop-flat .laptop-copy { margin: 1.25rem 0 5rem; max-width: 36rem; }
-.laptop-flat .laptop-flat-image { display: block; width: 100%; height: auto; margin-top: 1.5rem; border-radius: 10px; }
+
+/* The card underneath leans back and darkens as the next one covers it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes card-back { to { transform: scale(0.94); } }
+    @keyframes card-dim { to { opacity: 0.45; } }
+    .card-has-next .card-face { animation: card-back linear both; animation-timeline: var(--next); animation-range: entry calc(100svh - var(--menu) - var(--card-h)) entry calc(100svh - var(--menu)); }
+    .card-has-next .card-face::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      animation: card-dim linear both;
+      animation-timeline: var(--next);
+      animation-range: entry calc(100svh - var(--menu) - var(--card-h)) entry calc(100svh - var(--menu));
+    }
+  }
+}
+
+/* A phone on its side is too short to stack cards, so they simply follow each other. */
+@media (max-height: 479px) {
+  .card { position: relative; top: 0; height: auto; min-height: 420px; }
+  .cards { --card-h: 420px; }
+  .card-face { height: 420px; }
+}
