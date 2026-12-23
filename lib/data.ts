@@ -104,7 +104,7 @@ export const projects = [
 ];
 
 // The order projects appear in. NephroSasa leads.
-export const projectOrder = ["nephrosasa-rwanda", "powerhand-design", "swiftbill", "hibare-stays", "influence-trading-house"];
+export const projectOrder = ["nephrosasa-rwanda", "swiftbill", "hibare-stays", "powerhand-design", "influence-trading-house"];
 
 // The two projects shown on the home page.
 export const homeProjects = ["nephrosasa-rwanda", "swiftbill"];

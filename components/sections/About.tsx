@@ -18,7 +18,7 @@ const facts = [
 const toolGroups = [
   { name: "Front end", tools: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "Responsive Design"] },
   { name: "Back end", tools: ["Django", "Python", "Node.js", "Express.js", "RESTful APIs"] },
-  { name: "Data", tools: ["PostgreSQL", "MongoDB", "Scikit-Learn"] },
+  { name: "Data and AI", tools: ["PostgreSQL", "MongoDB", "Scikit-Learn"] },
   { name: "Mobile and tools", tools: ["Flutter", "Git", "Docker", "AWS"] },
 ];
 
@@ -82,11 +82,11 @@ export default function About() {
         </div>
 
         {/* Plain facts */}
-        <div className="grid sm:grid-cols-3 border-t border-neutral-200">
+        <div className="grid grid-cols-3 gap-x-4 border-t border-neutral-200">
           {facts.map((f, i) => (
-            <Reveal key={f.label} delay={i * 120} className="pt-8 sm:pr-8">
-              <CountUp to={f.value} suffix={f.suffix} className="block font-display text-5xl md:text-6xl font-extrabold tracking-tight text-black" />
-              <div className="text-neutral-500 text-sm mt-2">{f.label}</div>
+            <Reveal key={f.label} delay={i * 120} className="pt-8">
+              <CountUp to={f.value} suffix={f.suffix} className="block font-display text-[min(2.25rem,9vw)] sm:text-5xl md:text-6xl font-extrabold tracking-tight text-black" />
+              <div className="text-neutral-500 text-[0.8rem] sm:text-sm leading-snug mt-2">{f.label}</div>
             </Reveal>
           ))}
         </div>
