@@ -154,7 +154,7 @@
 @keyframes note { 0%, 54% { transform: translateY(-34cqh); } 61%, 93% { transform: none; } 100% { transform: translateY(-34cqh); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage *, .stage *::before, .stage *::after { animation: none !important; }
+  .stage *, .stage *::before, .stage *::after { animation: none !important; transition: none !important; }
 }
 /* Wide pictures have room for the pick-up time */
 @container (min-aspect-ratio: 5/4) {
