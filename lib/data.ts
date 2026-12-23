@@ -107,7 +107,7 @@ export const projects = [
 export const projectOrder = ["nephrosasa-rwanda", "swiftbill", "hibare-stays", "powerhand-design", "influence-trading-house"];
 
 // The projects shown on the home page, in this order.
-export const homeProjects = ["hibare-stays", "swiftbill", "nephrosasa-rwanda"];
+export const homeProjects = ["hibare-stays", "swiftbill"];
 
 // The pictures on the Projects page cards. The order comes from projectOrder.
 export const cardPictures: Record<
