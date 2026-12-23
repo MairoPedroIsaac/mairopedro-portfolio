@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import Services from "@/components/sections/Services";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Services | Mairo Pedro Isaac",
+  description: "Websites, web apps and mobile apps for small and growing businesses. I handle all of it, from the first design to the day it goes live.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

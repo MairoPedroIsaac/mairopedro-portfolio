@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import About from "@/components/sections/About";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "About | Mairo Pedro Isaac",
+  description: "Who I am, how I work, and the tools I use to build websites, web apps and mobile apps.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

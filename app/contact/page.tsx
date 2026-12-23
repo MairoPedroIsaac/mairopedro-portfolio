@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import Contact from "@/components/sections/Contact";
 import LineReveal from "@/components/motion/LineReveal";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Contact | Mairo Pedro Isaac",
+  description: "Have a website, web app or mobile app in mind? Send me an email or a message on WhatsApp, Facebook or LinkedIn.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

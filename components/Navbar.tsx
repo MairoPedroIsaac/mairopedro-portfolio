@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { contact } from "@/lib/data";
 import Link from "next/link";
-import Logo from "@/components/ui/Logo";
+import Wordmark from "@/components/ui/Wordmark";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { usePathname } from "next/navigation";
 
@@ -39,9 +39,9 @@ export default function Navbar() {
     >
       <div className="container-custom px-6 md:px-12 lg:px-24">
         <div className="flex justify-between items-center h-20">
-          {/* Logo */}
+          {/* Wordmark */}
           <Link href="/" className="no-underline" aria-label="Mairo Pedro, home">
-            <Logo />
+            <Wordmark />
           </Link>
 
           {/* Desktop Navigation */}
