@@ -32,8 +32,8 @@ export default function Home() {
             />
             <Reveal className="md:col-span-5">
               <p className="text-neutral-400 leading-relaxed">
-                {shownWord} of the {totalWord} I&apos;ve built. A property platform for furnished stays and rentals, an invoicing app for
-                freelancers, and a kidney health app for patients and doctors.
+                {shownWord} of the {totalWord} I&apos;ve built. A property platform for furnished stays and rentals, and an
+                invoicing app for freelancers.
               </p>
               <Link href="/projects" className="draw-link inline-block mt-4 text-sm font-semibold text-white pb-0.5">
                 See all {total} projects →
