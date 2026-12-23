@@ -11,6 +11,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Toaster from "@/components/ui/Toaster";
 import SmoothScroll from "@/components/motion/SmoothScroll";
+import { pageMetadata, siteUrl } from "@/lib/seo";
 
 
 const title = "Mairo Pedro Isaac | Full-Stack Developer";
@@ -18,21 +19,18 @@ const description =
   "Full-stack developer building websites, web apps and mobile apps that bring small and growing businesses more customers.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mairopedro.com"),
-  title,
-  description,
+  metadataBase: new URL(siteUrl),
+  ...pageMetadata({ title, description, path: "" }),
   keywords: ["Full-Stack Developer", "Web Developer", "Website Developer", "Web Apps", "Mobile Apps", "Next.js", "React", "Django", "Node.js", "Freelance Developer"],
   authors: [{ name: "Mairo Pedro Isaac" }],
-  alternates: { canonical: "/" },
-  openGraph: {
-    title,
-    description,
-    url: "https://mairopedro.com",
-    siteName: "Mairo Pedro Isaac",
-    locale: "en_US",
-    type: "website",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
   },
-  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({
