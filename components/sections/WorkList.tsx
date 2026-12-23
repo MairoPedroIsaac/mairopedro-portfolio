@@ -2,12 +2,13 @@
 
 import { projects, projectOrder as order } from "@/lib/data";
 import ProjectReel from "@/components/ProjectReel";
+import ProjectLinks from "@/components/ProjectLinks";
 import Reveal from "@/components/motion/Reveal";
 
 
-// Pass `slugs` to show only those projects (the home page does), otherwise all of them in order.
-export default function WorkList({ slugs }: { slugs?: string[] }) {
-  const list = (slugs ?? order)
+// Every project, in order.
+export default function WorkList() {
+  const list = order
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is (typeof projects)[number] => Boolean(p));
 
@@ -36,31 +37,7 @@ export default function WorkList({ slugs }: { slugs?: string[] }) {
             <h3 className="text-3xl md:text-4xl font-bold text-white leading-tight">{p.title}</h3>
             <p className="mt-4 text-neutral-400 leading-relaxed">{p.summary}</p>
             <p className="mt-5 text-sm text-neutral-500">{p.techStack.slice(0, 4).join("  /  ")}</p>
-            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
-              <a href={p.link} className="draw-link text-white pb-0.5">
-                Case study
-              </a>
-              {p.externalLink && !p.liveOffline && (
-                <a
-                  href={p.externalLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="draw-link text-grey-1 hover:text-white pb-0.5"
-                >
-                  Live site ↗
-                </a>
-              )}
-              {p.appLink && (
-                <a
-                  href={p.appLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="draw-link text-grey-1 hover:text-white pb-0.5"
-                >
-                  Android app ↗
-                </a>
-              )}
-            </div>
+            <ProjectLinks project={p} className="mt-7" />
           </Reveal>
         </article>
       ))}
