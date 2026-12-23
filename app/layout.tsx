@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },
-      // Black letters on light browser tabs, white letters on dark ones.
+      // Black box on light browser tabs, white box on dark ones.
       { url: "/favicon-32.png", type: "image/png", sizes: "32x32", media: "(prefers-color-scheme: light)" },
       { url: "/favicon-32-dark.png", type: "image/png", sizes: "32x32", media: "(prefers-color-scheme: dark)" },
       { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
