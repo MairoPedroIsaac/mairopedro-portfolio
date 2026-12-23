@@ -38,12 +38,13 @@ export default function ScreensToggle({ desktop, mobile }: { desktop: Shot[]; mo
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-4 text-sm">
-          <span className="text-grey-2 tabular-nums">
+        {/* Fixed width, name takes the slack: the arrows stay put whatever the name's length. */}
+        <div className="flex w-full items-center gap-4 text-sm md:w-[23rem]">
+          <span className="shrink-0 text-grey-2 tabular-nums">
             {String(i + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}
           </span>
-          <span className="text-white font-semibold">{shots[i].label}</span>
-          <div className="flex gap-2">
+          <span className="min-w-0 flex-1 leading-5 text-white font-semibold">{shots[i].label}</span>
+          <div className="flex shrink-0 gap-2">
             <button aria-label="Previous screen" onClick={() => go(-1)} className="h-10 w-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
               <ChevronLeft className="h-4 w-4" />
             </button>
