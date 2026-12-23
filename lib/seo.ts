@@ -8,7 +8,7 @@ const shareImage = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "The MP logo in a white box, next to the words Mairo Pedro, Full-stack developer",
+  alt: "The MP logo in a black box, next to the words Mairo Pedro, Full-stack developer",
 };
 
 // One place for the title, description and link preview of every page.
