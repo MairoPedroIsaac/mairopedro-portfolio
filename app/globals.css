@@ -338,14 +338,14 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 0.3rem;
 }
+/* One size for every name, so the longest still fits on one line and all cards line up. */
 .card-name {
-  font-size: calc(var(--fit-phone) * 1vw);
+  margin: 0.35rem 0 0.75rem;
+  font-size: min(8vw, 3rem);
   font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
-  text-align: center;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
   white-space: nowrap;
   color: var(--color-white);
 }
@@ -353,11 +353,8 @@
   position: relative;
   flex: 1 1 0;
   min-height: 0;
-  width: 74vw;
-  max-width: 24rem;
-  margin: -0.35rem auto 0;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-white) 12%, transparent);
 }
 .card-picture img { display: block; width: 100%; height: auto; }
@@ -365,50 +362,40 @@
 .card-text { padding-top: 0.8rem; }
 .card-summary { font-size: 0.875rem; line-height: 1.5; color: var(--color-neutral-400); }
 
+/* Computers: the name on top, then the text and the picture side by side, starting on the same line. */
 @media (min-width: 768px) and (min-aspect-ratio: 1/1) {
-  .cards { --peek: 68px; }
-  .card-number {
-    border-bottom: 1px solid color-mix(in srgb, var(--color-white) 15%, transparent);
-    padding-bottom: 0.6rem;
-    margin-bottom: 0.8rem;
-  }
+  .cards { --peek: 76px; }
   .card-inside {
-    display: block;
-    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 3rem;
     max-width: 80rem;
     margin: 0 auto;
-    padding: 1.75rem 3rem;
-    --name: min(calc(var(--fit-wide) * 1vw), calc(var(--fit-wide) * 0.8rem), calc(var(--card-h) * 0.32));
+    padding: 1.5rem 3rem 0;
   }
-  .card-name { font-size: var(--name); text-align: left; }
-  .card-picture {
-    position: absolute;
-    top: calc(1.75rem + var(--name) * 0.68);
-    right: 3rem;
-    width: 54%;
-    max-width: none;
-    margin: 0;
-    border-radius: 12px;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-white) 12%, transparent), 0 30px 60px -20px rgb(0 0 0 / 0.55);
-  }
+  .card-name { grid-column: 1 / -1; margin: 0 0 1.25rem; font-size: clamp(2.75rem, 5vw, 4.5rem); line-height: 1.1; }
+  .card-picture { grid-column: 2; grid-row: 2; align-self: start; }
+  .card-text { grid-column: 1; grid-row: 2; padding: 0; }
   .card .is-phone { display: none; }
   .card .is-wide { display: block; }
-  .card .card-number.is-wide { display: flex; }
-  .card-text { position: absolute; left: 3rem; bottom: 2rem; width: calc(35% - 3.5rem); padding: 0; }
+  .card .card-number.is-wide {
+    display: flex;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-white) 15%, transparent);
+  }
   .card-summary { font-size: 1rem; line-height: 1.55; }
 }
 @media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
   .card-inside { padding-left: 6rem; padding-right: 6rem; }
-  .card-picture { right: 6rem; width: min(56%, 45rem); }
-  .card-text { left: 6rem; width: calc(34% - 6.25rem); }
 }
 
 /* Short laptop screens */
 @media (min-width: 768px) and (min-aspect-ratio: 1/1) and (max-height: 720px) {
-  .card-inside { padding-top: 1.25rem; }
-  .card-picture { top: calc(1.25rem + var(--name) * 0.68); }
-  .card-text { bottom: 1.25rem; }
-  .card-summary { font-size: 0.9rem; line-height: 1.5; }
+  .card-inside { padding-top: 1rem; }
+  .card-name { margin-bottom: 0.9rem; font-size: clamp(2.5rem, 4.4vw, 3.75rem); }
+  .card-summary { font-size: 0.925rem; line-height: 1.5; }
 }
 
 /* The card underneath leans back and darkens as the next one covers it. */
