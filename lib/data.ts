@@ -157,21 +157,6 @@ export const services = [
 ];
 
 // SKILLS DATA
-export const skills = [
-  "Next.js",
-  "React",
-  "Django",
-  "Python",
-  "JavaScript",
-  "TypeScript",
-  "Tailwind CSS",
-  "PostgreSQL",
-  "Git",
-  "Flutter",
-  "RESTful APIs",
-  "Responsive Design",
-];
-
 // CONTACT DATA
 // Never DISPLAY the phone number, city or country. The WhatsApp number is only used inside the chat link.
 export const contact = {

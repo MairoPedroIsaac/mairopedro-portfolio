@@ -152,12 +152,19 @@
   100% { transform: translateX(-50%); }
 }
 
+/* One loop is about 3,000px, so this is a calm 35px or so a second. */
 .animate-ticker {
-  animation: ticker 20s linear infinite;
+  animation: ticker 90s linear infinite;
+  will-change: transform;
+}
+/* Names fade in and out at the screen edges instead of being cut. */
+.ticker-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-ticker { animation-duration: 120s; }
+  .animate-ticker { animation-duration: 180s; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
   .animate-ping, .animate-bounce { animation: none !important; }
 }
