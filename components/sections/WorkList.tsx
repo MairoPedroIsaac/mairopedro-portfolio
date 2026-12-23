@@ -6,9 +6,9 @@ import ProjectLinks from "@/components/ProjectLinks";
 import Reveal from "@/components/motion/Reveal";
 
 
-// Every project, in order.
-export default function WorkList() {
-  const list = order
+// Pass `slugs` to show only those projects (the home page does), otherwise all of them in order.
+export default function WorkList({ slugs }: { slugs?: string[] }) {
+  const list = (slugs ?? order)
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is (typeof projects)[number] => Boolean(p));
 

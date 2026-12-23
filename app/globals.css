@@ -305,12 +305,12 @@
 .portrait-in { animation: portrait-in 1.4s cubic-bezier(0.2, 0.75, 0.15, 1) both; }
 @media (prefers-reduced-motion: reduce) { .portrait-in { animation: none; } }
 
-/* Home page project cards. Each one sticks under the menu while the next slides
+/* Projects page cards. Each one sticks under the menu while the next slides
    over it. The browser does all of this by itself, so it moves with your finger.
    The card leaves a gap at the bottom of the screen where the next one shows. */
 .cards {
   --menu: 80px;
-  --peek: 68px;
+  --peek: 90px;
   --card-h: min(calc(100svh - var(--menu) - var(--peek)), 44rem);
   position: relative;
 }
@@ -332,7 +332,13 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 1.1rem 1.5rem 1.25rem;
+  padding: 0.8rem 1.5rem 1.1rem;
+}
+.card-number {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
 }
 .card-name {
   font-size: calc(var(--fit-phone) * 1vw);
@@ -355,11 +361,17 @@
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-white) 12%, transparent);
 }
 .card-picture img { display: block; width: 100%; height: auto; }
-.card-picture .is-wide { display: none; }
-.card-text { padding-top: 1rem; }
-.card-summary { margin-top: 0.4rem; font-size: 0.875rem; line-height: 1.5; color: var(--color-neutral-400); }
+.card .is-wide { display: none; }
+.card-text { padding-top: 0.8rem; }
+.card-summary { font-size: 0.875rem; line-height: 1.5; color: var(--color-neutral-400); }
 
 @media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .cards { --peek: 68px; }
+  .card-number {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-white) 15%, transparent);
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.8rem;
+  }
   .card-inside {
     display: block;
     position: relative;
@@ -379,8 +391,9 @@
     border-radius: 12px;
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-white) 12%, transparent), 0 30px 60px -20px rgb(0 0 0 / 0.55);
   }
-  .card-picture .is-phone { display: none; }
-  .card-picture .is-wide { display: block; }
+  .card .is-phone { display: none; }
+  .card .is-wide { display: block; }
+  .card .card-number.is-wide { display: flex; }
   .card-text { position: absolute; left: 3rem; bottom: 2rem; width: calc(35% - 3.5rem); padding: 0; }
   .card-summary { font-size: 1rem; line-height: 1.55; }
 }
