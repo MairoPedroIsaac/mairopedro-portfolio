@@ -6,7 +6,6 @@ const services = [
   {
     Art: WebsitesArt,
     title: "Websites",
-    accent: styles.pink,
     hook: "Your shop never closes.",
     description:
       "It's midnight and someone is looking for exactly what you do. You're asleep. Your website isn't.",
@@ -19,7 +18,6 @@ const services = [
   {
     Art: WebAppsArt,
     title: "Web Apps",
-    accent: styles.amber,
     hook: "Put the paperwork down.",
     description:
       "Who booked, who paid, who still owes you. Your app keeps track of it all, so you can do the work you love.",
@@ -32,7 +30,6 @@ const services = [
   {
     Art: MobileAppsArt,
     title: "Mobile Apps",
-    accent: styles.teal,
     hook: "One tap and they're back.",
     description:
       "Your app sits right next to the ones your customers open every day. They book, they order, they come back.",
@@ -53,7 +50,7 @@ export default function Services() {
         <div className="grid md:grid-cols-3 gap-6">
           {services.map((service, index) => (
             <Reveal key={service.title} delay={index * 120} className="h-full">
-              <article className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-panel ${service.accent} ${styles.card}`}>
+              <article className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-panel ${styles.card}`}>
                 <div className="relative aspect-[4/3] md:aspect-square overflow-hidden">
                   <div className="h-full w-full transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]">
                     <service.Art />

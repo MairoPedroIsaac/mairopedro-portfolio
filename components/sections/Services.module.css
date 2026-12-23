@@ -1,20 +1,11 @@
-/* One colour per service, taken from its picture. Darker on light mode so the text stays readable. */
-.pink { --accent: #ff6fa3; }
-.amber { --accent: #ffb24d; }
-.teal { --accent: #3fe0d0; }
-:global([data-theme="light"]) .pink { --accent: #c81e63; }
-:global([data-theme="light"]) .amber { --accent: #a85400; }
-:global([data-theme="light"]) .teal { --accent: #0b7a72; }
-
+/* The site's own gold, darker in light mode so the text stays readable. */
 .card {
-  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
-  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--accent) 17%, transparent) 45%, transparent);
-  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  --accent: #f5b800;
+  border-color: color-mix(in srgb, var(--color-white) 12%, transparent);
+  transition: border-color 0.4s ease;
 }
-.card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 18px 60px -24px var(--accent);
-}
+:global(:root[data-theme="light"]) .card { --accent: #8a6400; }
+.card:hover { border-color: var(--accent); }
 .hook { color: var(--accent); }
-.list { border-color: color-mix(in srgb, var(--accent) 28%, transparent); }
+.list { border-color: color-mix(in srgb, var(--color-white) 12%, transparent); }
 .list svg { color: var(--accent); }
