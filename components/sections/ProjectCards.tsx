@@ -55,10 +55,6 @@ export default function ProjectCards() {
                   {/* On phones the number sits at the top, so each project starts with its number. */}
                   <CardNumber i={i} category={p.category} className="is-phone" />
                   <h2 className="card-name">{p.title}</h2>
-                  <div className="card-picture">
-                    <Image {...phone} alt={`${p.title} on a phone`} sizes="90vw" className="is-phone" />
-                    <Image {...wide} alt={`${p.title} on a computer`} sizes="(min-width: 1280px) 720px, 60vw" className="is-wide" />
-                  </div>
                   <div className="card-text">
                     <CardNumber i={i} category={p.category} className="is-wide" />
                     <p className="card-summary">{p.summary}</p>
@@ -79,6 +75,11 @@ export default function ProjectCards() {
                       )}
                     </div>
                   </div>
+                  {/* Tapping the picture opens the case study too. The button already covers keyboards and screen readers. */}
+                  <Link href={p.link} className="card-picture" tabIndex={-1} aria-hidden>
+                    <Image {...phone} alt="" sizes="90vw" className="is-phone" />
+                    <Image {...wide} alt="" sizes="(min-width: 1280px) 720px, 60vw" className="is-wide" />
+                  </Link>
                 </div>
               </div>
             </article>
