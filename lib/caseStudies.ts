@@ -255,12 +255,17 @@ export const caseStudies: CaseStudy[] = [
     ],
     desktop: [
       { src: "/images/projects/influence-home-laptop.webp", label: "Home" },
+      { src: "/images/projects/influence-overview-laptop.webp", label: "Overview" },
       { src: "/images/projects/influence-journal-laptop.webp", label: "Trade journal" },
+      { src: "/images/projects/influence-strategies-laptop.webp", label: "Strategies (sample)" },
       { src: "/images/projects/influence-connect-mt5-laptop.webp", label: "Connect MT5" },
     ],
     mobile: [
       { src: "/images/projects/influence-home-phone.webp", label: "Home" },
+      { src: "/images/projects/influence-overview-phone.webp", label: "Overview" },
       { src: "/images/projects/influence-journal-phone.webp", label: "Trade journal" },
+      { src: "/images/projects/influence-strategies-phone.webp", label: "Strategies (sample)" },
+      { src: "/images/projects/influence-connect-mt5-phone.webp", label: "Connect MT5" },
     ],
     solved: [
       { problem: "MT5 had to send trades to my API safely.", solution: "Each person gets a private key. ITH stores only a SHA-256 hash of it, never the key itself, and limits how many requests can come in." },
