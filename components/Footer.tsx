@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Logo from "@/components/ui/Logo";
+import Wordmark from "@/components/ui/Wordmark";
 import DownloadCVButton from "@/components/ui/DownloadCVButton";
 import { GmailLogo, WhatsAppLogo, FacebookLogo, LinkedInLogo, GitHubLogo, InstagramLogo } from "@/components/ui/BrandIcons";
 import { contact } from "@/lib/data";
@@ -24,7 +24,7 @@ export default function Footer() {
 
           {/* Branding */}
           <div className="space-y-4">
-            <Link href="/" className="inline-block no-underline" aria-label="Mairo Pedro, home"><Logo /></Link>
+            <Link href="/" className="inline-block no-underline" aria-label="Mairo Pedro, home"><Wordmark /></Link>
             <p className="text-neutral-400 text-sm leading-relaxed max-w-xs">
               Full-Stack Developer building websites, web apps and mobile apps for small and growing businesses.
             </p>
