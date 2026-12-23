@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "lenis/dist/lenis.css";
 
-const heading = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-heading", display: "swap" });
-const body = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-body", display: "swap" });
+// The font files live in app/fonts, so a build never has to download them from Google.
+const heading = localFont({ src: "./fonts/plus-jakarta-sans.woff2", weight: "600 800", variable: "--font-heading", display: "swap" });
+const body = localFont({ src: "./fonts/dm-sans.woff2", weight: "400 700", variable: "--font-body", display: "swap" });
 import TawkToScript from '@/components/TawkToScript';
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
