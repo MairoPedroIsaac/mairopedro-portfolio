@@ -1,19 +1,20 @@
-import Image from "next/image";
 import Link from "next/link";
-import ProjectReel from "@/components/ProjectReel";
 import Reveal from "@/components/motion/Reveal";
+import { MobileAppScene, WebAppScene, WebsiteScene } from "@/components/sections/ServiceScenes";
 import { projects } from "@/lib/data";
 
-// Each service is shown with a real project. `image` replaces the project's clip.
+// Each service has its own moving picture, and links to a real project as proof.
 const services = [
   {
     title: "Websites",
+    Scene: WebsiteScene,
     description: "A fast, clean website that shows people what you do and makes it easy for them to contact you.",
     includes: ["Business websites", "Landing pages", "SEO and speed"],
     example: "powerhand-design",
   },
   {
     title: "Web apps",
+    Scene: WebAppScene,
     description:
       "Tools built around how your business works: dashboards, bookings, invoices, client portals and secure logins.",
     includes: ["Dashboards", "Payments", "Client portals"],
@@ -21,11 +22,11 @@ const services = [
   },
   {
     title: "Mobile apps",
+    Scene: MobileAppScene,
     description:
       "Apps for iPhone and Android. Your app and your website can share one account, the way SwiftBill does.",
     includes: ["iOS and Android", "Booking and ordering", "App store launch"],
     example: "swiftbill",
-    image: "/images/projects/swiftbill-android-app.webp",
   },
 ];
 
@@ -50,30 +51,7 @@ export default function Services() {
                   <div className="md:hidden mb-5 font-display text-5xl font-extrabold text-grey-1 leading-none tabular-nums">
                     {number}
                   </div>
-                  {s.image ? (
-                    <Link
-                      href={project.link}
-                      aria-label={`${project.title} case study`}
-                      className="group relative block aspect-[16/9] overflow-hidden rounded-[6px] border border-white/10"
-                    >
-                      <Image
-                        src={s.image}
-                        alt={`${project.title} on a phone`}
-                        fill
-                        sizes="(min-width: 768px) 720px, 100vw"
-                        className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
-                      />
-                    </Link>
-                  ) : (
-                    <ProjectReel
-                      video={project.video}
-                      poster={project.poster}
-                      title={project.title}
-                      href={project.link}
-                      phoneVideo={project.phoneVideo}
-                      phonePoster={project.phonePoster}
-                    />
-                  )}
+                  <s.Scene />
                 </div>
 
                 <Reveal className={`md:col-span-4 ${i % 2 ? "md:order-1" : ""}`}>
