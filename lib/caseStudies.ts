@@ -33,6 +33,7 @@ export type CaseStudy = {
   mobile: Shot[];
   solved: { problem: string; solution: string }[];
   stack: string[];
+  learned?: string[];
   result: string[];
   next?: { label: string; text: string }[];
 };
@@ -268,6 +269,10 @@ export const caseStudies: CaseStudy[] = [
       { problem: "Django had to be ready for AWS.", solution: "I packaged it into a production Docker image with gunicorn and WhiteNoise, ready to run on ECS." },
     ],
     stack: ["React 19", "TypeScript", "Django 5.2", "Django REST Framework", "JWT", "PostgreSQL 16", "Vite", "Tailwind CSS v4", "Docker", "MQL5", "GitHub Actions"],
+    learned: [
+      "Building ITH taught me that the best tools solve your own daily pain first. I stopped journaling because it was stressful, so I made the journal fill itself.",
+      "I also learned to think beyond \"it works on my laptop\": hashing keys, stopping duplicate trades, and packing Django into Docker so it can run the same way on AWS.",
+    ],
     result: [
       "The journal works and runs on my own machine today. Every change goes through automatic tests and checks on GitHub. Next, I put it on AWS.",
     ],
