@@ -26,6 +26,10 @@
     overflow-x: hidden;
   }
 
+  /* clip, not hidden: hidden would stop the laptop section from sticking while you scroll */
+  body {
+    overflow-x: clip;
+  }
 
   h1, h2, h3, h4, h5, h6 {
     color: inherit;
@@ -300,3 +304,74 @@
 }
 .portrait-in { animation: portrait-in 1.4s cubic-bezier(0.2, 0.75, 0.15, 1) both; }
 @media (prefers-reduced-motion: reduce) { .portrait-in { animation: none; } }
+
+/* Home page laptop. One tall section with a screen-high stage that stays put
+   while you scroll. Back to front: big name, laptop, text. */
+.laptop-track { height: calc(var(--laptop-screens) * 100svh); }
+.laptop-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.laptop-canvas { position: absolute; inset: 0; z-index: 10; touch-action: pan-y; cursor: grab; }
+.laptop-canvas:active { cursor: grabbing; }
+.laptop-canvas canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s ease; }
+.laptop-canvas.is-ready canvas { opacity: 1; }
+.laptop-name {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  /* Sits on the top edge of the laptop, a little behind it */
+  --laptop-y: calc(41svh + clamp(0px, (740px - 100svh) * 0.35, 40px));
+  --laptop-w: min(84vw, 41svh);
+  bottom: calc(100svh - var(--laptop-y) + 0.425 * var(--laptop-w) - 0.24em);
+  text-align: center;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: var(--color-grey-3);
+  font-size: calc(var(--fit-phone) * 1vw);
+  will-change: transform, opacity;
+}
+.laptop-name span { display: block; }
+.laptop-copy {
+  position: absolute;
+  z-index: 20;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 5.5rem;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.laptop-summary { font-size: 0.95rem; line-height: 1.625; }
+/* Short phones: smaller text so it stays clear of the laptop */
+@media (max-height: 740px) and (max-aspect-ratio: 1/1) {
+  .laptop-copy { bottom: 5rem; }
+  .laptop-summary { font-size: 0.875rem; line-height: 1.5; margin-top: 0.4rem !important; }
+}
+.laptop-copy.is-on a { pointer-events: auto; }
+.laptop-flat-image { display: none; }
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .laptop-name {
+    --laptop-y: 60svh;
+    --laptop-w: min(47vw, 70svh);
+    font-size: min(calc(var(--fit-wide) * 1vw), calc(41svh - 124px));
+  }
+  .laptop-name span { display: inline; }
+  .laptop-copy { left: max(3rem, calc((100vw - 68rem) / 2)); right: auto; width: min(22rem, 27vw); bottom: 13svh; }
+  .laptop-summary { font-size: 1rem; }
+}
+
+/* The plain version, for people who prefer less motion or a device without 3D. */
+.laptop-flat .laptop-track, .laptop-flat .laptop-stage { height: auto; }
+.laptop-flat .laptop-stage { position: static; max-width: 68rem; margin: 0 auto; padding: 6rem 1.5rem; }
+.laptop-flat .laptop-canvas { display: none; }
+.laptop-flat .laptop-name, .laptop-flat .laptop-copy {
+  position: static;
+  width: auto;
+  opacity: 1 !important;
+  transform: none !important;
+  text-align: left;
+}
+.laptop-flat .laptop-copy a { pointer-events: auto; }
+.laptop-flat .laptop-name { font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1; color: var(--color-white); }
+.laptop-flat .laptop-name span { display: inline; }
+.laptop-flat .laptop-copy { margin: 1.25rem 0 5rem; max-width: 36rem; }
+.laptop-flat .laptop-flat-image { display: block; width: 100%; height: auto; margin-top: 1.5rem; border-radius: 10px; }

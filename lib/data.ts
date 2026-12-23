@@ -106,8 +106,15 @@ export const projects = [
 // The order projects appear in. NephroSasa leads.
 export const projectOrder = ["nephrosasa-rwanda", "powerhand-design", "swiftbill", "hibare-stays", "influence-trading-house"];
 
-// The two projects shown on the home page.
-export const homeProjects = ["nephrosasa-rwanda", "swiftbill"];
+// The projects the laptop shows on the home page, in order.
+// `screen` is the picture on the laptop (1440 x 900). `name` is how the big name breaks into lines on a phone,
+// and `size` is its size on a phone and on a computer, as a share of the screen width.
+export const laptopProjects = [
+  { slug: "swiftbill", screen: "/laptop/swiftbill.webp", name: ["SwiftBill"], size: [23, 20] },
+  { slug: "nephrosasa-rwanda", screen: "/laptop/nephrosasa.webp", name: ["NephroSasa"], size: [16.4, 15.2] },
+  { slug: "powerhand-design", screen: "/laptop/powerhand.webp", name: ["Powerhand", "Designs"], size: [16.6, 9.4] },
+  { slug: "influence-trading-house", screen: "/laptop/influence.webp", name: ["Influence", "Trading House"], size: [14, 7.6] },
+];
 
 // SERVICES DATA
 export const services = [
