@@ -10,7 +10,7 @@ type Props = {
 // The Case study / Live site / Android app links for one project.
 export default function ProjectLinks({ project: p, className = "", caseStudy = true }: Props) {
   const live = p.externalLink && !p.liveOffline;
-  if (!caseStudy && !live && !p.appLink) return null;
+  if (!caseStudy && !live && !p.appLink && !p.codeLink) return null;
 
   return (
     <div className={`flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold ${className}`}>
@@ -37,6 +37,16 @@ export default function ProjectLinks({ project: p, className = "", caseStudy = t
           className="draw-link text-grey-1 hover:text-white pb-0.5"
         >
           Android app ↗
+        </a>
+      )}
+      {p.codeLink && (
+        <a
+          href={p.codeLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="draw-link text-grey-1 hover:text-white pb-0.5"
+        >
+          Code on GitHub ↗
         </a>
       )}
     </div>
