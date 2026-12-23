@@ -1,12 +1,12 @@
 import LineReveal from "@/components/motion/LineReveal";
-import WorkList from "@/components/sections/WorkList";
+import ProjectCards from "@/components/sections/ProjectCards";
 import Reveal from "@/components/motion/Reveal";
 import { projectOrder } from "@/lib/data";
 
 export default function ProjectsPage() {
   return (
     <main className="min-h-screen">
-      <section className="bg-black pt-36 md:pt-44 pb-16 md:pb-24 px-6 md:px-12 lg:px-24">
+      <section className="bg-black pt-36 md:pt-44 pb-10 md:pb-14 px-6 md:px-12 lg:px-24">
         <div className="container-page flex items-end justify-between gap-6">
           <LineReveal
             as="h1"
@@ -24,10 +24,8 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      <section className="bg-black pb-28 md:pb-36 px-6 md:px-12 lg:px-24">
-        <div className="container-page">
-          <WorkList />
-        </div>
+      <section className="bg-black">
+        <ProjectCards />
       </section>
     </main>
   );

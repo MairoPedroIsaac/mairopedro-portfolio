@@ -106,34 +106,42 @@ export const projects = [
 // The order projects appear in. NephroSasa leads.
 export const projectOrder = ["nephrosasa-rwanda", "powerhand-design", "swiftbill", "hibare-stays", "influence-trading-house"];
 
-// The cards on the home page, in order.
+// The two projects shown on the home page.
+export const homeProjects = ["nephrosasa-rwanda", "swiftbill"];
+
+// The pictures on the Projects page cards. The order comes from projectOrder.
 // `size` is how big the name is on a phone and on a computer, as a share of the screen width.
-export const homeCards = [
-  {
-    slug: "swiftbill",
-    wide: { src: "/images/projects/swiftbill-web-landing.webp", width: 2160, height: 1350 },
-    phone: { src: "/images/projects/swiftbill-phone-landing.webp", width: 780, height: 1688 },
-    size: [21, 17],
-  },
-  {
-    slug: "nephrosasa-rwanda",
+export const cardPictures: Record<
+  string,
+  { wide: CardPicture; phone: CardPicture; size: [number, number] }
+> = {
+  "nephrosasa-rwanda": {
     wide: { src: "/images/work/nephrosasa.webp", width: 1440, height: 900 },
     phone: { src: "/projects/nephrosasa/nephrosasa-phone-patient-dashboard.webp", width: 780, height: 1688 },
     size: [16, 14],
   },
-  {
-    slug: "powerhand-design",
+  "powerhand-design": {
     wide: { src: "/images/work/powerhand.webp", width: 1351, height: 591 },
     phone: { src: "/images/work/powerhand-phone.webp", width: 499, height: 792 },
     size: [9.8, 8.6],
   },
-  {
-    slug: "influence-trading-house",
+  swiftbill: {
+    wide: { src: "/images/projects/swiftbill-web-landing.webp", width: 2160, height: 1350 },
+    phone: { src: "/images/projects/swiftbill-phone-landing.webp", width: 780, height: 1688 },
+    size: [21, 17],
+  },
+  "hibare-stays": {
+    wide: { src: "/images/projects/hibare-web-listing.webp", width: 2160, height: 1350 },
+    phone: { src: "/images/work/hibare-phone.webp", width: 780, height: 1040 },
+    size: [14.5, 12.5],
+  },
+  "influence-trading-house": {
     wide: { src: "/images/work/influence.webp", width: 1357, height: 590 },
     phone: { src: "/images/work/influence-phone.webp", width: 499, height: 894 },
     size: [7.9, 7],
   },
-];
+};
+type CardPicture = { src: string; width: number; height: number };
 
 // SERVICES DATA
 export const services = [
